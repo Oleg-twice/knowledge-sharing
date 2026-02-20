@@ -1,50 +1,37 @@
-import { Button } from './components/Button'
-import { Input } from './components/Input'
-import { useInput } from './hooks/useInput'
 import './App.css'
 import { useState } from 'react'
-import { TodoInput } from './features/components/TodoInput'
-import { TodoList } from './features/components/TodoList'
-
+import { LiveGames } from './features/components/LiveGames/LiveGames'
+import { UpdateInfo } from './features/components/UpdateInfo'
+import { UsersList } from './features/components/UsersList/UsersList'
 
 
 function App() {
-	const [error, setError] = useState('');
-	const inputValidationConfig = {
-		username: (v: string) => {
-			if (!v) {
-				setError('Fiels is required');
-			}
-			return v;
-		}
-	};
+    const [activeComponent, setActiveComponent] = useState<'optimistic' | 'transition' | 'effectEvent' | null>(null)
 
-	const { onInputChange } = useInput({ validate: inputValidationConfig['username'] });
-
-	return (
-		<>
-			<h1>
-				Design patterns
-			</h1>
-
-			<Input onChange={onInputChange} />
-			<Button />
-
-			<div
-				style={{
-					maxWidth: 480,
-					margin: "40px auto",
-					padding: 20,
-					border: "1px solid #ddd",
-					borderRadius: 8,
-					background: "#fafafa"
-				}} >
-				<h2 style={{ textAlign: "center" }}>Todo List</h2>
-				<TodoInput />
-				<TodoList />
+    return (
+        <>
+        <div>
+            <h2 style={{ textAlign: "center" }}>Let's learn React 19v</h2>
+			<div style={{ textAlign: "center", marginBottom: 20, display: "flex", justifyContent: "center", gap: 10 }}>
+			
+            <button onClick={() => setActiveComponent('optimistic')}>
+				useOptimistic</button>
+            <button onClick={() => setActiveComponent('transition')}>useTransition</button>
+            <button onClick={() => setActiveComponent('effectEvent')}>useEffectEvent</button>
 			</div>
-		</>
-	)
+        </div>
+            <div style={{ maxWidth: 600, margin: "0 auto" }}>    
+                    <h2 style={{ textAlign: "center" }}>
+                        {activeComponent === 'optimistic' && 'Use Optimistic'}
+                        {activeComponent === 'transition' && 'Use Transition'}
+                        {activeComponent === 'effectEvent' && 'Use Effect Event'}
+                    </h2>                    
+                    {activeComponent === 'optimistic' && <UpdateInfo/>}
+                    {activeComponent === 'transition' && <UsersList/>}
+                    {activeComponent === 'effectEvent' && <LiveGames />}
+            </div>
+        </>
+    )
 }
 
 export default App
